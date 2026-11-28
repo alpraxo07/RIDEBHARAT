@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ride Bharat from Kolkata</title>
+<meta name="description" content="A motorcycle route through all 28 Indian states plus Jammu & Kashmir and Ladakh, starting from Kolkata: 3 loops, 450 places, leg-by-leg distances, seasons, permits and safety tips (checked Nov 2026).">
+<meta property="og:title" content="Ride Bharat: every state of India on a motorcycle, from Kolkata">
+<meta property="og:description" content="Three loops, 38,000 km, 450 places, permits and seasons for every state.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#c2261c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday adventure: a rider's road atlas, confident and practical
+   IDEA an Indian highway atlas with NH milestones (white stone, yellow cap) as the markers
+   PICTURE the three loops plotted from real coordinates, drawn as atlas roads radiating from a Kolkata "0 km" milestone
+   COLOUR lorry red band, white atlas paper, milestone yellow; loops in tea green, sea blue and truck-art pink
+   TYPE Barlow Condensed (road-sign lettering) + Barlow
+   LAYOUT laptop: title across, map left with loop cards right; phone: title, map, cards, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#16181b,#eceef0);--mut:light-dark(#555a62,#a6acb4);--line:light-dark(#e1e3e6,#2b2f34);--soft:light-dark(#f3f4f6,#1a1d21);--red:light-dark(#c2261c,#6c1611);--red2:light-dark(#a01c14,#57110d);--paper:light-dark(#ffffff,#171a1e);--grat:light-dark(#eceef1,#23272c);--yel:#ffc414;--yel2:light-dark(#fff1bd,#3d3109);--l1:light-dark(#0e8a5c,#3ccb92);--l2:light-dark(#1d5fd6,#7aa8ff);--l3:light-dark(#c01778,#f070b8);--warn:light-dark(#8a4b00,#ffcf70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5vw,60px);line-height:1.02;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:26px;line-height:1.1;margin:0;font-weight:700}
+a{color:inherit}
+p{margin:0 0 12px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;max-width:62ch;margin-top:14px}
+.mut{color:var(--mut)}
+.scroll{overflow-x:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{background:var(--red);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px/1 "Barlow Condensed",sans-serif;margin-bottom:22px}
+.ms{display:inline-grid;place-items:end center;flex:none;width:44px;height:52px;border:2px solid #16181b;border-radius:22px 22px 5px 5px;background:linear-gradient(var(--yel) 0 44%,#fff 44%);color:#16181b;font:800 17px/1 "Barlow Condensed",sans-serif;padding-bottom:7px}
+.ms.sm{width:30px;height:36px;font-size:12px;border-radius:15px 15px 4px 4px;padding-bottom:5px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:26px;align-items:stretch}
+.mapcard{margin:0;background:var(--paper);color:var(--ink);border-radius:14px;padding:10px;box-shadow:0 2px 0 var(--red2);display:flex;flex-direction:column}
+.fig{position:relative;min-height:340px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#map{min-height:min(78vw,620px)}
+#map svg text{font:600 13px Barlow,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+#map svg text.gr{font-weight:500;fill:var(--mut);font-size:13px}
+#mapcap{font-size:15px;padding:8px 6px 2px;min-height:34px}
+.side{display:flex;flex-direction:column;gap:12px}
+.lc{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:4px 14px;text-align:left;width:100%;background:var(--red2);border:2px solid transparent;border-radius:12px;padding:14px 16px;color:#fff;min-height:44px}
+.lc .sw{grid-row:1/4;border-radius:4px;background:var(--c)}
+.lc b{font:700 23px/1.1 "Barlow Condensed",sans-serif}
+.lc .k{font:700 23px/1.1 "Barlow Condensed",sans-serif;text-align:right;white-space:nowrap}
+.lc .s{font-size:15px;opacity:.92}
+.lc[aria-pressed=true]{background:#fff;color:#16181b}
+.lc.all{grid-template-columns:minmax(0,1fr) auto}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px;margin-top:4px}
+.tot div{border-top:2px solid rgba(255,255,255,.5);padding-top:6px}
+.tot b{display:block;font:800 clamp(28px,3vw,38px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.tot span{font-size:15px}
+nav.top{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav.top .in{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+nav.top a{font:700 18px/1 "Barlow Condensed",sans-serif;text-decoration:none;padding:12px 2px;white-space:nowrap}
+nav.top a:hover{color:var(--red)}
+@media(min-width:900px){nav.top{position:sticky;top:0}}
+.plan{margin:18px 0 26px}
+.prow{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;margin:6px 0}
+.ptrack{position:relative;height:30px;background:var(--soft);border-radius:6px}
+.pbar{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--c);color:#fff;font:700 14px/30px Barlow,sans-serif;padding:0 8px;white-space:nowrap;overflow:hidden}
+.pticks{position:relative;height:20px;margin-left:calc(9.5em + 10px);font-size:13px;color:var(--mut)}
+.pticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tab{border:2px solid var(--c);background:transparent;border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px}
+.tab[aria-selected=true]{background:var(--c);color:#fff}
+.lsum{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:14px}
+.lsum .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:8px}
+.lsum .nums b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.lsum .nums span{font-size:14px;color:var(--mut)}
+label.dt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600;margin-top:10px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--mut);border-radius:8px;padding:9px 10px;min-height:44px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.legs td.km{font:700 21px/1.1 "Barlow Condensed",sans-serif;text-align:right;white-space:nowrap}
+.legs td.ft{font-weight:600}
+.legs tr.stg td{background:var(--soft);font:700 18px/1.2 "Barlow Condensed",sans-serif;padding:7px 8px}
+.legs tr.opt td{color:var(--mut)}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--warn);white-space:nowrap}
+.nw{white-space:nowrap}
+.cal{min-width:620px}
+.cal th,.cal td{padding:5px 3px;text-align:center;border-bottom:1px solid var(--line)}
+.cal td:first-child,.cal th:first-child{text-align:left;padding-left:0;white-space:nowrap;font-weight:600}
+.cal td.c{width:7%}
+.cal i{display:block;height:20px;border-radius:4px}
+.cal .ini{display:none}
+.cal i.G{background:var(--yel)}
+.cal i.O{background:var(--yel2)}
+.cal i.A{background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 7px)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;margin:8px 0 12px}
+.key i{display:inline-block;width:22px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{flex:1 1 220px}
+.jump{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}
+.jump a{flex:none;text-decoration:none}
+details.st{border-top:2px solid var(--ink);margin:0}
+details.st:last-of-type{border-bottom:2px solid var(--ink)}
+details.st>summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;cursor:pointer}
+details.st>summary::-webkit-details-marker{display:none}
+.sname h3{font-size:clamp(26px,3vw,34px)}
+.meta{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px;margin-top:4px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.pill.lp{background:var(--c);color:#fff}
+.chev{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:transform .2s}
+details[open] .chev{transform:rotate(180deg)}
+.sbody{padding:0 0 26px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:4px 0 18px}
+.facts h4,.sbody h4{font:700 19px/1.2 "Barlow Condensed",sans-serif;margin:0 0 4px}
+.facts p{font-size:15.5px;margin:0}
+.heads{background:var(--yel2);border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:15.5px}
+.heads b{font-family:"Barlow Condensed",sans-serif;font-size:18px;margin-right:6px}
+ol.top10{list-style:none;padding:0;margin:8px 0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;counter-reset:t}
+ol.top10 li{counter-increment:t;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+ol.top10 li::before{content:counter(t);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--yel);color:#16181b;font:800 16px/1 "Barlow Condensed",sans-serif}
+.pn{font-weight:700;font-size:17px}
+.pd{font-size:15.5px;margin:2px 0 4px}
+.pm{font-size:14px;color:var(--mut)}
+.pm .pill{background:var(--soft);color:var(--ink);margin-left:4px}
+ul.off{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
+ul.off li{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15.5px}
+ul.off b{display:block;font-size:16.5px}
+.cnt{font-size:15px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:10px 34px}
+.cols h3{font-size:24px;margin:18px 0 6px}
+.cols ul{margin:0;padding-left:18px}
+.cols li{margin:6px 0;font-size:15.5px}
+.gear label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px;min-height:44px}
+.gear input{min-height:0;width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--red)}
+.ut{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:4px 34px}
+.ut p{border-top:1px solid var(--line);padding-top:10px;font-size:15.5px}
+footer{background:var(--red);color:#fff}
+footer a{color:#fff}
+footer ul{columns:2 18em;padding-left:18px;font-size:15px}
+footer li{margin:4px 0;break-inside:avoid}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.lsum{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){ol.top10{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack td.n,.stack td.km{display:flow-root;border:0;padding:3px 0;padding-inline-start:96px;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:88px;margin-inline-start:-96px;color:var(--mut);font:500 13px/1.6 Barlow,sans-serif}.stack td:empty{display:none}
+.legs tr.stg{padding:0}.legs tr.stg td{padding:7px 8px}.legs tr.stg td::before{content:none}
+.cal{min-width:0}.cal td:first-child{white-space:normal;width:34%;font-size:13px}.cal .full{display:none}.cal .ini{display:inline}
+.legs td.km{font-size:18px}
+.prow{grid-template-columns:6.5em minmax(0,1fr)}.pticks{margin-left:calc(6.5em + 10px)}
+details.st>summary{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+body{font-size:16px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=(t.tHead&&t.tHead.rows[0].cells[i])?t.tHead.rows[0].cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero band">
+<div class="wrap">
+<div class="brand"><span class="ms">0</span><span>Ride Bharat</span></div>
+<h1>Every state of India on a motorcycle, starting from Kolkata</h1>
+<p class="lede">Three loops from Kolkata that reach all 28 states plus Jammu &amp; Kashmir and Ladakh: 300 top sights and 150 offbeat stops, every leg with distance, riding time and road, and permits and closures checked as of November 2026.</p>
+<div class="hgrid">
+<figure class="mapcard"><div class="fig" id="map"><svg role="img" aria-label="Map of the three motorcycle loops from Kolkata"></svg></div><figcaption id="mapcap" class="mut">Tap a loop on the right, or any stop on the map.</figcaption></figure>
+<div class="side" id="loopcards"></div>
+</div>
+</div>
+</header>
+<nav class="top" aria-label="Sections"><div class="in">
+<a href="#route">Route</a><a href="#seasons">Seasons</a><a href="#states">States</a><a href="#permits">Permits</a><a href="#safety">Safety</a><a href="#gear">Gear</a><a href="#uts">Union territories</a>
+</div></nav>
+
+<section class="band" id="route"><div class="wrap">
+<h2>The route, leg by leg</h2>
+<p class="mut" style="max-width:70ch">Each loop starts and ends in Kolkata so you can ride them in separate seasons. Set a start date and every leg gets its arrival date; a warning appears where the destination state is off-season that month. Distances are approximate road kilometres; riding hours exclude stops.</p>
+<div class="plan" id="plan"></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="loopview"></div>
+</div></section>
+
+<section class="band" id="seasons" style="background:var(--soft)"><div class="wrap">
+<h2>When each state is at its best</h2>
+<p class="mut">Riding conditions by month. Monsoon (June–September) closes Himalayan passes to safe riding and floods the Northeast; Ladakh and Spiti are the exception.</p>
+<div class="key"><span><i style="background:var(--yel)"></i>Best</span><span><i style="background:var(--yel2)"></i>Good or mixed</span><span><i style="background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 7px)"></i>Avoid</span></div>
+<div class="scroll"><table class="cal" id="cal"></table></div>
+</div></section>
+
+<section class="band" id="states"><div class="wrap">
+<h2>State by state</h2>
+<p class="mut">Ten top attractions with nearby sights and time needed, five offbeat places, permits, road notes and food for every state and Himalayan territory. Open any state, or search a place.</p>
+<div class="ctrl" id="regions"></div>
+<div class="ctrl"><input id="q" type="search" placeholder="Search a place, e.g. Hampi, root bridge, dunes" aria-label="Search places"><button class="chip" id="openall" type="button">Expand all</button><span class="cnt" id="cnt"></span></div>
+<div class="jump" id="jump" aria-label="Jump to a state"></div>
+<div id="stlist"></div>
+</div></section>
+
+<section class="band" id="permits" style="background:var(--soft)"><div class="wrap">
+<h2>Permits and passes to sort before you ride</h2>
+<p class="mut">Apply only on official portals; look-alike sites exist for several of these.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Where</th><th>What you need</th><th>Where to get it</th><th>Cost and notes</th></tr></thead><tbody>
+<tr><td><b>Arunachal Pradesh</b></td><td>Tourist eILP (Indians); PAP (foreigners)</td><td>Official Arunachal eILP portal; facilitation counters</td><td>Rs 300 up to 3 days, Rs 500 for 4–14 days. Bum La needs an extra permit (Rs 50) via Tawang.</td></tr>
+<tr><td><b>Nagaland</b></td><td>ILP (Indians); PAP (foreigners)</td><td>ilp.nagaland.gov.in</td><td>Tourist ILP is short-term (about 15 days). PAP for foreigners is relaxed every year 26 Nov–15 Dec.</td></tr>
+<tr><td><b>Mizoram</b></td><td>ILP (Indians); PAP (foreigners)</td><td>Mizoram ILP portal, Mizoram Houses, Vairengte gate</td><td>Foreigners can apply for PAP only once in India.</td></tr>
+<tr><td><b>Manipur</b></td><td>ILP (Indians); PAP (foreigners)</td><td>Manipur ILP portal or entry counters</td><td>Check the security situation first; ride the valley in daylight only.</td></tr>
+<tr><td><b>Sikkim</b></td><td>Area permits for Tsomgo–Nathula, North Sikkim, Zuluk, Dzongu</td><td>Registered Sikkim tour operators</td><td>Nathula is for Indian nationals only. Foreigners need a Restricted Area Permit.</td></tr>
+<tr><td><b>Ladakh</b></td><td>Environment/Development Fee receipt (Indians); PAP (foreigners)</td><td>lahdclehpermit.in</td><td>About Rs 400 plus Rs 20 a day wildlife fee; carry the receipt.</td></tr>
+<tr><td><b>Rohtang Pass</b></td><td>Vehicle permit</td><td>rohtangpermits.hp.gov.in</td><td>Daily quota, closed Tuesdays. The Atal Tunnel route needs no permit.</td></tr>
+<tr><td><b>Uttarakhand</b></td><td>Char Dham and Hemkund registration; ILP for Nelong, Adi Kailash, Om Parvat</td><td>registrationandtouristcare.uk.gov.in; SDM offices</td><td>Registration is mandatory. Green cess on outside vehicles exempts two-wheelers.</td></tr>
+<tr><td><b>Ooty and Kodaikanal</b></td><td>Vehicle e-pass</td><td>epass.tnega.org</td><td>Free, one pass per hill station; Nilgiris green tax at the checkpost.</td></tr>
+<tr><td><b>White Rann, Kutch</b></td><td>Entry permit</td><td>rannpermit.gujarat.gov.in or Bhirandiyara checkpost</td><td>About Rs 100 per adult plus a vehicle fee. Rann Utsav runs 1 Nov 2026–7 Mar 2027.</td></tr>
+<tr><td><b>Meghalaya</b></td><td>Guest registration</td><td>Done by your hotel or homestay</td><td>Mandatory since June 2025; an entry-point registration has been proposed.</td></tr>
+<tr><td><b>Lakshadweep</b></td><td>Entry permit</td><td>Lakshadweep Administration</td><td>Needed by every visitor.</td></tr>
+<tr><td><b>Bihar and Gujarat</b></td><td>Prohibition rules</td><td>–</td><td>Alcohol is banned in Bihar; in Gujarat only hotel-issued permits allow it.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="safety"><div class="wrap">
+<h2>Riding safely in India</h2>
+<div class="cols">
+<div><h3>Road rules in 2026</h3><ul>
+<li>Every new two-wheeler made from 1 January 2026 must have ABS, and dealers must hand over two BIS-certified helmets. Rider and pillion must both wear one.</li>
+<li>Carry your licence, RC, insurance and PUC; DigiLocker or mParivahan copies are accepted.</li>
+<li>Two-wheelers are barred from access-controlled roads such as the Mumbai–Pune Expressway, Samruddhi Mahamarg, Atal Setu, Delhi–Mumbai, Delhi–Meerut and Dwarka expressways, the Ahmedabad–Vadodara Expressway, the Bengaluru–Mysuru main carriageway and Hyderabad's ORR.</li>
+<li>The Yamuna Expressway allows two-wheelers. Always read the entry signs; rules change.</li>
+<li>Uttarakhand's new green cess on outside vehicles does not apply to two-wheelers.</li>
+<li>Kerala's AI cameras fine helmet and pillion offences automatically.</li></ul></div>
+<div><h3>Riding craft</h3><ul>
+<li>Ride from first light to about 4 pm. Unlit trucks, cattle, tractors and potholes make night riding the biggest risk.</li>
+<li>On single-lane mountain roads uphill traffic has right of way; sound the horn before blind bends.</li>
+<li>Stay out of truck blind spots and expect overtakers in your lane.</li>
+<li>Forest roads at Bandipur, Mudumalai, Nallamala and Sholayar close at night; plan around them.</li>
+<li>Cross water streams early in the day, in first gear, after walking the line.</li>
+<li>December–January fog in the north Indian plains can drop visibility to metres; wait for it to lift.</li></ul></div>
+<div><h3>High altitude</h3><ul>
+<li>Climb slowly: a night at Jispa, then 36–48 hours of rest in Leh before passes above 5,000 m.</li>
+<li>Headache with nausea, breathlessness at rest or confusion means acute mountain sickness. Descend at once.</li>
+<li>Ask your doctor before the trip about preventive medicine for altitude.</li>
+<li>Layer up: thermals, windproof shell, winter gloves and a balaclava even in July.</li></ul></div>
+<div><h3>Fuel, money and signal</h3><ul>
+<li>Big fuel gaps: Tandi to Leh (about 365 km), the Changthang lakes and Hanle, Spiti above Kaza, and the Mechuka road. Carry a metal fuel can.</li>
+<li>Carry cash for the Northeast, Ladakh and Spiti; UPI fails when the network does.</li>
+<li>Prepaid SIMs from other states do not work in Jammu &amp; Kashmir. BSNL and Jio reach furthest in Ladakh and Arunachal.</li>
+<li>Satellite phones and messengers like inReach are illegal in India without a licence; do not carry them.</li>
+<li>Download offline maps and share each day's plan with someone at home.</li></ul></div>
+<div><h3>When things go wrong</h3><ul>
+<li>112 for any emergency, 108 for an ambulance, 1033 for the NHAI highway helpline.</li>
+<li>Buy travel insurance that covers motorcycle touring and high altitude.</li>
+<li>Get rabies shots within 24 hours of any dog or monkey bite.</li>
+<li>Service the bike every 3,000–5,000 km in a big town and check the chain daily.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="gear" style="background:var(--soft)"><div class="wrap">
+<h2>Pack list</h2>
+<p class="mut">Tick items as you pack; your ticks stay on this device. <span id="gearcnt"></span> <button class="chip" type="button" id="gearreset">Clear ticks</button></p>
+<div class="cols gear" id="gearlist"></div>
+</div></section>
+
+<section class="band" id="uts"><div class="wrap">
+<h2>Union territories on and off the road</h2>
+<div class="ut" id="utlist"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<h2>Checked before you ride</h2>
+<p>Permits, closures and road rules on this page were checked on 28 November 2026. They change often, especially in Manipur, North Sikkim, Ladakh and Jammu &amp; Kashmir, so confirm on the official portals a week before each loop.</p>
+<ul>
+<li><a href="https://www.indiatodayne.in/sikkim/story/permits-for-tourists-to-visit-north-sikkims-lachen-gurudongmar-lake-to-resume-from-march-9-1356421-2026-03-08">North Sikkim permits resume, India Today NE</a></li>
+<li><a href="https://eastmojo.com/manipur/2026/11/11/manipur-crisis-forces-ukhrul-kamjong-residents-onto-treacherous-village-roads/">Manipur NH-202 attacks, EastMojo</a></li>
+<li><a href="https://www.newkerala.com/news/a/centre-relaxes-protected-area-permit-norms-foreign-tourists-454.htm">Nagaland PAP relaxation, NewKerala</a></li>
+<li><a href="https://www.businesstoday.in/india/story/jammu-lashmir-reopen-14-tourist-destination-after-security-review-since-pahalgam-attack-516428-2026-02-17">J&amp;K reopens tourist spots, Business Today</a></li>
+<li><a href="https://www.tribuneindia.com/news/j-k/shut-since-pahalgam-gurez-valley-reopens">Gurez reopens, The Tribune</a></li>
+<li><a href="https://lahdclehpermit.in">Ladakh environment fee portal</a></li>
+<li><a href="https://rohtangpermits.hp.gov.in/Home/InformatoryScreen">Rohtang permit portal</a></li>
+<li><a href="https://blog.mygov.in/?p=171663">Arunachal tourist eILP fees, MyGov</a></li>
+<li><a href="https://ilp.nagaland.gov.in/about">Nagaland ILP portal</a></li>
+<li><a href="https://gujarattourism.com/fair-and-festival/rann-utsav.html">White Rann permit, Gujarat Tourism</a></li>
+<li><a href="https://www.outlooktraveller.com/responsible-tourism/rann-utsav-2026-27-everything-you-need-to-know-before-visiting-kutch">Rann Utsav 2026–27 dates, Outlook Traveller</a></li>
+<li><a href="https://www.outlooktraveller.com/News/heres-why-meghalaya-has-made-tourist-registration-mandatory-at-all-accommodations">Meghalaya guest registration, Outlook Traveller</a></li>
+<li><a href="https://www.tribuneindia.com/news/uttarakhand/green-cess-to-be-imposed-on-vehicles-entering-uttarakhand-evs-bikes-exempted">Uttarakhand green cess exempts bikes, The Tribune</a></li>
+<li><a href="https://www.businesstoday.in/india/story/kedarnath-yatra-2026-begins-as-temple-opens-over-19-lakh-pilgrims-register-heres-what-to-note-526983-2026-04-23">Char Dham registration, Business Today</a></li>
+<li><a href="https://www.autocarpro.in/news/transport-ministry-mandates-abs-and-dual-helmets-in-new-two-wheelers-127086">ABS and two helmets rule, Autocar Professional</a></li>
+<li><a href="https://www.deccanherald.com/india/karnataka/bengaluru/vehicles-speeding-at-160-kmph-caused-75-of-accidents-on-expressway-centre-1243267.html">Bengaluru–Mysuru two-wheeler ban, Deccan Herald</a></li>
+<li><a href="https://housing.com/news/nhai-prohibits-entry-of-2-wheelers-and-slow-moving-vehicles-on-delhi-mumbai-expressway">Delhi–Mumbai Expressway ban, Housing.com</a></li>
+<li><a href="https://www.outlooktraveller.com/amp/story/News/e-pass-system-in-nilgiris-and-kodaikanal">Ooty and Kodaikanal e-pass, Outlook Traveller</a></li>
+<li><a href="https://ddindia.co.in/2026/11/chhattisgarh-now-naxal-free-poised-to-become-top-tourism-destination-amit-shah/">Chhattisgarh tourism after the Naxal era, DD India</a></li>
+<li><a href="https://swarajyamag.com/news-brief/zojila-tunnel-likely-to-be-completed-by-february-2028-centre-says-64-per-cent-work-on-strategic-project-done-rs-3934-crore-spent-so-far">Zojila tunnel timeline, Swarajya</a></li>
+</ul>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SB={};S.forEach(s=>SB[s.id]=s);
+const CODE={tg:"TG"};const code=id=>(CODE[id]||id).toUpperCase();
+const stName=id=>id==="dl"?"Delhi":(SB[id]?SB[id].n:id);
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=n=>n.toLocaleString("en-IN");
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const DEF={1:"2026-12-01",3:"2027-05-01",2:"2027-10-15"};
+const starts=store.get("rb-starts",DEF);
+LOOPS.forEach(L=>{let km=0,d=0,r=0,h=0;L.legs.forEach(g=>{if(g[7])return;km+=g[2];d+=g[6];r++;h+=g[3]});L.km=km;L.days=d;L.ride=r;L.hrs=h;L.states=new Set(L.legs.map(g=>P[g[1]][2]))});
+let sel=0,tab=1;
+
+/* hero cards */
+const lc=$("#loopcards");
+const grand=LOOPS.reduce((a,L)=>a+L.km,0),gdays=LOOPS.reduce((a,L)=>a+L.days,0);
+lc.innerHTML=LOOPS.map(L=>`<button type="button" class="lc" data-l="${L.id}" style="--c:${L.col}" aria-pressed="false"><span class="sw"></span><b>${esc(L.name)}</b><span class="k">${fmt(L.km)} km</span><span class="s">${L.days} days, ${L.ride} of them riding</span><span class="k s">${esc(L.when)}</span><span class="s" style="grid-column:2/4">${L.states.size} states and UTs</span></button>`).join("")+
+`<button type="button" class="lc all" data-l="0" aria-pressed="true"><b>Show all three loops</b><span class="k">${fmt(grand)} km</span></button>
+<div class="tot"><div><b>30</b><span>states &amp; Himalayan UTs</span></div><div><b>450</b><span>places described</span></div><div><b>${gdays}</b><span>days on the road</span></div></div>`;
+lc.addEventListener("click",e=>{const b=e.target.closest(".lc");if(!b)return;sel=+b.dataset.l;lc.querySelectorAll(".lc").forEach(x=>x.setAttribute("aria-pressed",x===b));draw();if(sel){tab=sel;renderTabs();renderLoop()}});
+
+/* map */
+const svg=$("#map svg"),cap=$("#mapcap");
+const LBL={"Kolkata":[1,8,1],"Leh":[1,-10,1],"Srinagar":[-1,-6,1],"Tawang":[1,-12,1],"Kohima":[1,6,1],"Kanyakumari":[1,6,1],"Mumbai":[-1,4,1],"Jaisalmer":[-1,4,0],"Dhordo":[-1,-8,1],"Chennai":[1,4,1],"Hampi":[1,4,0],"Varanasi":[1,8,0],"Delhi":[-1,-6,1],"Jagdalpur":[-1,-6,0],"Aizawl":[1,6,0]};
+const NAME={"Dhordo":"White Rann"};
+let anim=null,pathEls=[];
+function draw(){
+const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+const pts=Object.values(P);let x0=99,x1=0,y0=99,y1=0;const k=Math.cos(22*Math.PI/180);
+pts.forEach(p=>{x0=Math.min(x0,p[1]);x1=Math.max(x1,p[1]);y0=Math.min(y0,p[0]);y1=Math.max(y1,p[0])});
+const m=W<520?{l:16,r:16,t:20,b:20}:{l:46,r:30,t:26,b:26};
+const sc=Math.min((W-m.l-m.r)/((x1-x0)*k),(H-m.t-m.b)/(y1-y0));
+const ox=m.l+((W-m.l-m.r)-(x1-x0)*k*sc)/2,oy=m.t+((H-m.t-m.b)-(y1-y0)*sc)/2;
+const pr=(la,lo)=>[ox+(lo-x0)*k*sc,oy+(y1-la)*sc];
+let h="";
+for(let la=10;la<=35;la+=5){const y=pr(la,x0)[1];if(y<4||y>H-4)continue;h+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--grat)" stroke-width="1.5"/>`;if(W>=520)h+=`<text class="gr" x="6" y="${y-5}">${la}°N</text>`}
+const order=[1,2,3].filter(i=>i!==sel).concat(sel?[sel]:[]);
+const lw=W<520?3:4;
+order.forEach(id=>{const L=LOOPS[id-1];const on=!sel||sel===id;const op=on?1:.16;
+ let d="",dopt="";L.legs.forEach((g,i)=>{const a=pr(P[g[0]][0],P[g[0]][1]),b=pr(P[g[1]][0],P[g[1]][1]);const seg=`M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}`;if(g[7])dopt+=seg;else d+=seg});
+ h+=`<g opacity="${op}"><path d="${d}" fill="none" stroke="var(--paper)" stroke-width="${lw+4}" stroke-linecap="round" stroke-linejoin="round"/><path class="rt" data-id="${id}" d="${d}" fill="none" stroke="${L.col}" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(dopt)h+=`<path d="${dopt}" fill="none" stroke="${L.col}" stroke-width="${lw-1}" stroke-dasharray="4 5" stroke-linecap="round"/>`;
+ const seen=new Set();L.legs.forEach(g=>{[g[0],g[1]].forEach(n=>{if(seen.has(n)||n==="Kolkata")return;seen.add(n);const q=pr(P[n][0],P[n][1]);h+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${W<520?2.2:2.8}" fill="var(--paper)" stroke="${L.col}" stroke-width="1.6"/>`;if(on)h+=`<circle class="hit" data-n="${esc(n)}" data-l="${id}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="9" fill="transparent"/>`})});
+ h+=`</g>`});
+Object.keys(LBL).forEach(n=>{const v=LBL[n];if(W<520&&!v[2])return;if(sel&&n!=="Kolkata"&&!LOOPS[sel-1].legs.some(g=>g[1]===n))return;const q=pr(P[n][0],P[n][1]);const tx=NAME[n]||n,tw=tx.length*7.6;let dir=v[0];if(dir<0&&q[0]-8-tw<2)dir=1;if(dir>0&&q[0]+8+tw>W-2)dir=-1;h+=`<text x="${(q[0]+dir*8).toFixed(1)}" y="${(q[1]+v[1]+4).toFixed(1)}" text-anchor="${dir>0?"start":"end"}">${esc(tx)}</text>`});
+const K=pr(P.Kolkata[0],P.Kolkata[1]);
+h+=`<g transform="translate(${K[0].toFixed(1)},${K[1].toFixed(1)})"><path d="M-9,4 V-12 A9,9 0 0 1 9,-12 V4 Z" fill="#fff" stroke="#16181b" stroke-width="1.8"/><path d="M-9,-9 V-12 A9,9 0 0 1 9,-12 V-9 Z" fill="var(--yel)" stroke="#16181b" stroke-width="1.8"/><text x="0" y="1" text-anchor="middle" style="font:800 10px 'Barlow Condensed';stroke:none;fill:#16181b">0</text></g>`;
+h+=`<circle id="rider" r="5.5" fill="var(--yel)" stroke="#16181b" stroke-width="1.5" opacity="0"/>`;
+svg.innerHTML=h;pathEls=[...svg.querySelectorAll("path.rt")];startRide();}
+function startRide(){cancelAnimationFrame(anim);const r=svg.querySelector("#rider");if(!r||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const list=sel?pathEls.filter(p=>+p.dataset.id===sel):pathEls.slice().sort((a,b)=>a.dataset.id-b.dataset.id);if(!list.length)return;
+ let i=0,t0=null;const lens=list.map(p=>p.getTotalLength());r.setAttribute("opacity",1);
+ const step=ts=>{if(t0===null)t0=ts;const dur=lens[i]/0.09;let f=(ts-t0)/dur;if(f>=1){i=(i+1)%list.length;t0=ts;f=0}const pt=list[i].getPointAtLength(f*lens[i]);r.setAttribute("cx",pt.x);r.setAttribute("cy",pt.y);anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+svg.addEventListener("click",e=>{const c=e.target.closest(".hit");if(!c)return;const n=c.dataset.n,L=LOOPS[c.dataset.l-1];const legs=L.legs.filter(g=>g[1]===n);const g=legs[0];cap.innerHTML=`<b>${esc(n)}</b>, ${esc(stName(P[n][2]))}, on the ${esc(L.short)} loop.${g?` Arrive from ${esc(g[0])} (${g[2]} km)${g[5]?": "+esc(g[5]):""}.`:""}`});
+const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+
+/* plan strip */
+const addDays=(s,d)=>{const t=new Date(s+"T00:00:00");t.setDate(t.getDate()+d);return t};
+const dstr=t=>`${t.getDate()} ${MON[t.getMonth()]} ${t.getFullYear()}`;
+function renderPlan(){const items=LOOPS.map(L=>({L,a:new Date(starts[L.id]+"T00:00:00"),b:addDays(starts[L.id],L.days)}));
+ const lo=new Date(Math.min(...items.map(x=>x.a))),hi=new Date(Math.max(...items.map(x=>x.b)));lo.setDate(1);const span=hi-lo||1;
+ let ticks="";const t=new Date(lo);let n=0;while(t<=hi){const p=(t-lo)/span*100;if(n%(innerWidth<600?4:2)===0)ticks+=`<span style="left:${p}%">${MON[t.getMonth()]} ${String(t.getFullYear()).slice(2)}</span>`;t.setMonth(t.getMonth()+1);n++}
+ $("#plan").innerHTML=`<div class="pticks">${ticks}</div>`+items.sort((x,y)=>x.a-y.a).map(x=>`<div class="prow"><span class="cond" style="font-weight:700;font-size:18px">${esc(x.L.short)}</span><div class="ptrack"><div class="pbar" style="--c:${x.L.col};left:${(x.a-lo)/span*100}%;width:${(x.b-x.a)/span*100}%" title="${dstr(x.a)} to ${dstr(x.b)}">${MON[x.a.getMonth()]}–${MON[x.b.getMonth()]}</div></div></div>`).join("")+
+ `<p class="mut" style="font-size:15px;margin-top:10px">Suggested order from today: the Northeast this winter (dry roads; North Sikkim and Tawang will be very cold, ideal window is Oct–Dec with the Hornbill Festival), the Himalayas from May once the passes open, then the peninsula from mid-October when central India's tiger parks reopen. July–September is the monsoon break.</p>`}
+
+/* loop tabs + legs */
+function renderTabs(){$("#tabs").innerHTML=LOOPS.map(L=>`<button type="button" role="tab" class="tab" style="--c:${L.col}" data-t="${L.id}" aria-selected="${L.id===tab}">${esc(L.name)}</button>`).join("")}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;tab=+b.dataset.t;renderTabs();renderLoop()});
+function renderLoop(){const L=LOOPS[tab-1];let d=0,cur="",rows="",i=0;
+ L.legs.forEach(g=>{const st=P[g[1]][2];if(st!==cur&&g[1]!=="Kolkata"){cur=st;rows+=`<tr class="stg"><td colspan="7">${esc(stName(st))}</td></tr>`}
+  const arr=addDays(starts[L.id],d);const mc=SB[st]?SB[st].m[arr.getMonth()]:"G";const flag=mc==="A"?`<br><span class="flag">Off-season in ${esc(MON[arr.getMonth()])}</span>`:"";
+  if(!g[7])i++;
+  rows+=`<tr class="${g[7]?"opt":""}"><td class="nw">${g[7]?"opt.":"Day "+(d+1)}<br><span class="mut">${arr.getDate()} ${MON[arr.getMonth()]}</span>${flag}</td><td class="ft">${esc(g[0])} → ${esc(g[1])}</td><td class="km">${fmt(g[2])}</td><td class="n">${g[3]} h</td><td>${esc(g[4])}</td><td>${esc(g[5]||"–")}</td><td class="n">${g[6]}</td></tr>`;if(!g[7])d+=g[6]});
+ const end=addDays(starts[L.id],L.days);
+ $("#loopview").innerHTML=`<div class="lsum"><div><h3 style="font-size:32px">${esc(L.name)}</h3><p style="margin-top:6px">${esc(L.blurb)}</p><p class="mut" style="font-size:15px">Best window: ${esc(L.when)}. ${L.id===1?"The Imphal detour (dashed on the map) is optional and only if the security situation allows.":L.id===3?"If Kunzum Pass is still shut, ride Spiti in and out via Kinnaur and reach Manali by Kiratpur.":"Bastar's waterfalls are thin by March; ride it first (reverse the loop) if falls matter more than heat."}</p>
+ <label class="dt" for="sd">Start date <input type="date" id="sd" value="${esc(starts[L.id])}"> <span class="mut">back in Kolkata ${dstr(end)}</span></label></div>
+ <div class="nums"><div><b>${fmt(L.km)}</b><span>km</span></div><div><b>${L.days}</b><span>days total</span></div><div><b>${L.ride}</b><span>riding days</span></div><div><b>${Math.round(L.km/L.ride)}</b><span>km per riding day</span></div><div><b>${Math.round(L.hrs)}</b><span>hours in the saddle</span></div><div><b>${L.states.size}</b><span>states and UTs</span></div></div></div>
+ <div class="scroll"><table class="legs stack"><thead><tr><th>Arrive</th><th>Leg</th><th class="n">km</th><th class="n">Ride</th><th>Road</th><th>Highlights and side trips</th><th class="n">Days</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ $("#sd").addEventListener("change",e=>{if(!e.target.value)return;starts[L.id]=e.target.value;store.set("rb-starts",starts);renderPlan();renderLoop()})}
+
+/* calendar */
+$("#cal").innerHTML=`<thead><tr><th>State</th>${MON.map(m=>`<th><span class="full">${m}</span><span class="ini">${m[0]}</span></th>`).join("")}</tr></thead><tbody>${S.map(s=>`<tr><td><a href="#st-${s.id}">${esc(s.n)}</a></td>${[...s.m].map((c,i)=>`<td class="c" title="${esc(s.n)}, ${MON[i]}: ${c==="G"?"best":c==="O"?"good or mixed":"avoid"}"><i class="${c}"></i></td>`).join("")}</tr>`).join("")}</tbody>`;
+
+/* states */
+const REG=["All","East","Northeast","South","West","Central","North","Himalaya"];let reg="All";
+$("#regions").innerHTML=REG.map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===reg}">${r}</button>`).join("");
+$("#jump").innerHTML=S.map(s=>`<a href="#st-${s.id}" title="${esc(s.n)}"><span class="ms sm">${code(s.id)}</span></a>`).join("");
+const loopPill=n=>`<span class="pill lp" style="--c:${LOOPS[n-1].col}">${esc(LOOPS[n-1].short)} loop</span>`;
+$("#stlist").innerHTML=S.map((s,ix)=>`<details class="st" id="st-${s.id}" data-r="${s.r}"${ix===0?" open":""}><summary><span class="ms">${code(s.id)}</span><div class="sname"><h3>${esc(s.n)}</h3><div class="meta"><span><span class="mut">Capital</span> ${esc(s.cap)}</span><span><span class="mut">Best</span> ${esc(s.best)}</span><span><span class="mut">Allow</span> ${esc(s.days)} days</span></div><div class="pills">${s.loop.map(loopPill).join("")}<span class="pill">${esc(s.r)}</span>${s.warn?`<span class="pill" style="background:var(--yel2)">Check before you go</span>`:""}</div></div><span class="chev" aria-hidden="true">▾</span></summary>
+<div class="sbody">${s.warn?`<p class="heads"><b>Heads-up</b>${esc(s.warn)}</p>`:""}
+<div class="facts"><div><h4>Permits</h4><p>${esc(s.permit)}</p></div><div><h4>Roads</h4><p>${esc(s.roads)}</p></div><div><h4>Eat</h4><p>${esc(s.food)}</p></div></div>
+<h4>Top 10 attractions</h4><ol class="top10">${s.top.map(t=>`<li data-x="${esc((t[0]+" "+t[1]+" "+t[2]).toLowerCase())}"><div><div class="pn">${esc(t[0])}</div><p class="pd">${esc(t[1])}</p><div class="pm">Nearby: ${esc(t[2])} <span class="pill nw">${esc(t[3])}</span></div></div></li>`).join("")}</ol>
+<h4>Five offbeat places</h4><ul class="off">${s.off.map(o=>`<li data-x="${esc((o[0]+" "+o[1]).toLowerCase())}"><b>${esc(o[0])}</b>${esc(o[1])}</li>`).join("")}</ul></div></details>`).join("");
+const dets=[...document.querySelectorAll("details.st")];
+function filt(){const q=$("#q").value.trim().toLowerCase();let n=0;
+ dets.forEach(d=>{const s=SB[d.id.slice(3)];const regOk=reg==="All"||s.r===reg;let hit=!q||s.n.toLowerCase().includes(q);
+  d.querySelectorAll("[data-x]").forEach(li=>{const m=q&&li.dataset.x.includes(q);li.style.outline=m?"3px solid var(--yel)":"";if(m)hit=true});
+  const show=regOk&&hit;d.hidden=!show;if(show){n++;if(q)d.open=true}});
+ $("#cnt").textContent=`${n} of ${S.length} shown`}
+$("#regions").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;reg=b.dataset.r;$("#regions").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));filt()});
+$("#q").addEventListener("input",filt);
+$("#openall").addEventListener("click",e=>{const open=e.target.textContent==="Expand all";dets.forEach(d=>{if(!d.hidden)d.open=open});e.target.textContent=open?"Collapse all":"Expand all"});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#st-"]');if(!a)return;const d=document.querySelector(a.getAttribute("href"));if(d){d.hidden=false;d.open=true}});
+
+/* gear */
+const GEAR=[["Riding gear",["Full-face BIS helmet and a spare clear visor","Armoured jacket with a rain liner","Riding pants and knee guards","Waterproof touring boots","Summer and winter gloves","Thermals, fleece and a balaclava","Rain suit and boot covers"]],
+["Bike and tools",["Tubeless puncture kit and mini compressor","Spare tubes if you run spoked wheels","Clutch and accelerator cables, fuses, bulbs","Chain lube, cleaner and a 5-litre metal fuel can","Tool kit for your model, cable ties, duct tape","Saddle bags, tank bag and bungee nets","Phone mount, USB charger, power bank"]],
+["Documents",["Driving licence and RC (and DigiLocker copies)","Insurance and PUC certificate","Aadhaar or passport plus photocopies and photos","Printed ILPs, eILP and environment-fee receipts","Postpaid SIM for Jammu & Kashmir","Travel insurance covering motorcycle touring"]],
+["Body and health",["First-aid kit with blister and burn care","ORS, electrolytes and your regular medicines","Altitude medicine only on a doctor's advice","Sunscreen SPF 50, lip balm, sunglasses","Hydration pack","Earplugs for long highway days"]]];
+const ticks=store.get("rb-gear",{});
+$("#gearlist").innerHTML=GEAR.map((g,a)=>`<div><h3>${esc(g[0])}</h3>${g[1].map((t,b)=>`<label><input type="checkbox" id="g${a}-${b}" ${ticks["g"+a+"-"+b]?"checked":""}><span>${esc(t)}</span></label>`).join("")}</div>`).join("");
+const gc=()=>{const all=document.querySelectorAll("#gearlist input"),on=[...all].filter(x=>x.checked).length;$("#gearcnt").textContent=`${on} of ${all.length} packed.`};
+$("#gearlist").addEventListener("change",e=>{ticks[e.target.id]=e.target.checked;store.set("rb-gear",ticks);gc()});
+$("#gearreset").addEventListener("click",()=>{document.querySelectorAll("#gearlist input").forEach(x=>x.checked=false);for(const k in ticks)delete ticks[k];store.set("rb-gear",ticks);gc()});
+gc();
+
+$("#utlist").innerHTML=UT.map(u=>`<p><b>${esc(u[0])}.</b> ${esc(u[1])}</p>`).join("");
+renderPlan();renderTabs();renderLoop();filt();draw();
+}
+</script>
+</body>
+</html>
